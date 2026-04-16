@@ -2,18 +2,26 @@ extends Node
 var creep_scene = preload("res://creep.tscn")
 var player_scene = preload("res://player.tscn")
 
+var score = 0
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	start_game()
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	update_score_display()
 
 func start_game() -> void:
 	$MobSpawnTimer.start()
+	$ScoreTimer.start()
+
+	# Hide the non-important parts of the HUD
+	$HUD/Message.text = ""
+	$HUD/Button.hide()
+
 	spawn_player()
 
 func spawn_mob() -> void:
@@ -40,3 +48,9 @@ func spawn_player() -> void:
 	var player = player_scene.instantiate()
 	player.position = $PlayerSpawn.position
 	add_child(player)
+
+func add_score() -> void:
+	score += 1
+
+func update_score_display() -> void:
+	$HUD/Score.text = "%d" % score

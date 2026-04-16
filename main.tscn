@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://de68hpebdos57"]
+
+[ext_resource type="Script" uid="uid://c4yeooiyclaln" path="res://main.gd" id="1_ig7tw"]
+
+[sub_resource type="Curve2D" id="Curve2D_7dm0k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node"]
+script = ExtResource("1_ig7tw")
+
+[node name="MobSpawnPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_7dm0k")
+
+[node name="MobSpawner" type="PathFollow2D" parent="MobSpawnPath"]
+
+[node name="MobSpawnTimer" type="Timer" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(239, 360)
+
+[connection signal="timeout" from="MobSpawnTimer" to="." method="spawn_mob"]

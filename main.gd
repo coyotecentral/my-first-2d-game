@@ -1,5 +1,6 @@
 extends Node
 var creep_scene = preload("res://creep.tscn")
+var player_scene = preload("res://player.tscn")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -13,6 +14,7 @@ func _process(delta: float) -> void:
 
 func start_game() -> void:
 	$MobSpawnTimer.start()
+	spawn_player()
 
 func spawn_mob() -> void:
 	# Get a random spawn position
@@ -33,3 +35,8 @@ func spawn_mob() -> void:
 
 	# Add to the game world
 	add_child(new_creep)
+
+func spawn_player() -> void:
+	var player = player_scene.instantiate()
+	player.position = $PlayerSpawn.position
+	add_child(player)

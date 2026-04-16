@@ -19,10 +19,20 @@ func start_game() -> void:
 	$ScoreTimer.start()
 
 	# Hide the non-important parts of the HUD
-	$HUD/Message.text = ""
+	clear_message()
 	$HUD/Button.hide()
 
+	score = 0
 	spawn_player()
+
+func end_game() -> void:
+	$MobSpawnTimer.stop()
+	$ScoreTimer.stop()
+
+	show_message("Game over!")
+
+	# Show the start button again so we can restart
+	$HUD/Button.show()
 
 func spawn_mob() -> void:
 	# Get a random spawn position
@@ -47,6 +57,7 @@ func spawn_mob() -> void:
 func spawn_player() -> void:
 	var player = player_scene.instantiate()
 	player.position = $PlayerSpawn.position
+	player.hit.connect(end_game)
 	add_child(player)
 
 func add_score() -> void:
@@ -54,3 +65,9 @@ func add_score() -> void:
 
 func update_score_display() -> void:
 	$HUD/Score.text = "%d" % score
+
+func show_message(message: String) -> void:
+	$HUD/Message.text = message
+
+func clear_message() -> void:
+	show_message("")

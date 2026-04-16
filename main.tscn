@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://de68hpebdos57"]
+[gd_scene load_steps=4 format=3 uid="uid://de68hpebdos57"]
 
 [ext_resource type="Script" uid="uid://c4yeooiyclaln" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Theme" uid="uid://b3sdwlsos2jg1" path="res://theme.tres" id="2_0xm2m"]
 
 [sub_resource type="Curve2D" id="Curve2D_7dm0k"]
 _data = {
@@ -20,5 +21,44 @@ curve = SubResource("Curve2D_7dm0k")
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
 position = Vector2(239, 360)
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 720.0
+theme = ExtResource("2_0xm2m")
+
+[node name="Score" type="Label" parent="HUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="HUD"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -29.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Dodge the creeps!"
+
+[node name="Button" type="Button" parent="HUD"]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 554.0
+offset_right = 305.0
+offset_bottom = 620.0
+theme = ExtResource("2_0xm2m")
+text = "Start"
+
+[node name="ScoreTimer" type="Timer" parent="."]
 
 [connection signal="timeout" from="MobSpawnTimer" to="." method="spawn_mob"]
